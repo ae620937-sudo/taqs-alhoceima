@@ -7,14 +7,14 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial;color:white;background:#062544}
-.main{min-height:100vh;padding:18px;background:linear-gradient(rgba(0,30,70,.35),rgba(0,30,70,.75)),url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200') center/cover}
+.main{min-height:100vh;padding:18px;background:linear-gradient(rgba(0,20,50,.45),rgba(0,20,50,.80)),url('9d371549aa8abe9fca75dd17f75a7062.jpg') center/cover}
 h1{margin:0;font-size:42px}
 .sub{font-size:18px;margin:4px 0}
 .top{display:flex;justify-content:space-between;gap:15px;margin-top:15px}
 .temp{font-size:95px;font-weight:bold;line-height:1}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:55%}
 .stat{background:rgba(255,255,255,.22);backdrop-filter:blur(5px);border-radius:12px;padding:10px;text-align:center;font-size:14px}
-.stat b{display:block;font-size:17px;margin-top:4px}
+.stat b{display:block;font-size:16px;margin-top:4px;white-space:nowrap}
 h2{margin:22px 0 8px;font-size:20px}
 .hours{display:flex;overflow-x:auto;background:rgba(0,40,90,.45);border-radius:14px;padding:12px 5px;direction:ltr}
 .hour{min-width:68px;text-align:center;border-right:1px solid rgba(255,255,255,.35)}
@@ -25,6 +25,7 @@ h2{margin:22px 0 8px;font-size:20px}
 .day .icon{font-size:28px;margin:8px 0}
 .card{background:#0b2d57;border-radius:15px;padding:15px;margin:12px}
 iframe{width:100%;height:380px;border:0;border-radius:10px}
+.nowrap{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -32,12 +33,11 @@ iframe{width:100%;height:380px;border:0;border-radius:10px}
 <h1>📍 الحسيمة</h1>
 <div class="sub">Al Hoceima, Morocco</div>
 <div class="sub" id="desc">⛅ غائم جزئياً</div>
-
 <div class="top">
 <div>
 <div class="temp" id="temp">--°</div>
-<div>المحسوسة: <span id="feel">--°</span></div>
-<div>العظمى: <span id="max">--°</span> / الصغرى: <span id="min">--°</span></div>
+<div class="nowrap">المحسوسة: <span id="feel">--°</span></div>
+<div class="nowrap">العظمى: <span id="max">--°</span> / الصغرى: <span id="min">--°</span></div>
 </div>
 <div class="stats">
 <div class="stat">👁️ الرؤية<b id="vis">-- كم</b></div>
@@ -48,19 +48,15 @@ iframe{width:100%;height:380px;border:0;border-radius:10px}
 <div class="stat">⏲️ الضغط<b id="press">-- hPa</b></div>
 </div>
 </div>
-
 <h2>توقيت الساعات القادمة</h2>
 <div class="hours" id="hours">كنتسنى...</div>
-
 <h2>الأيام القادمة</h2>
 <div class="days" id="days">كنتسنى...</div>
 </div>
-
 <div class="card"><h2>Radar</h2>
 <iframe src="https://embed.windy.com/embed2.html?lat=35.25&lon=-3.93&detailLat=35.25&detailLon=-3.93&zoom=9&overlay=rain"></iframe></div>
-
 <script>
-function icon(c,rain,cloud,hour){
+function icon(rain,cloud,hour){
 if(rain>0)return"🌧️";
 if(cloud>70)return hour>=19||hour<6?"☁️🌙":"☁️";
 if(cloud>30)return hour>=19||hour<6?"🌙":"⛅";
@@ -79,17 +75,17 @@ rain.textContent=d.current.rain+" ملم";
 press.textContent=Math.round(d.current.surface_pressure)+" hPa";
 cloud.textContent=d.current.cloud_cover+"%";
 vis.textContent=Math.round(d.hourly.visibility[now]/1000)+" كم";
-desc.textContent=icon(0,d.current.rain,d.current.cloud_cover,now)+(d.current.rain>0?" ممطر":d.current.cloud_cover>70?" غائم":" غائم جزئياً");
+desc.textContent=icon(d.current.rain,d.current.cloud_cover,now)+(d.current.rain>0?" ممطر":d.current.cloud_cover>70?" غائم":" غائم جزئياً");
 let h="";
 for(let i=now;i<now+24;i++){
 let hr=+d.hourly.time[i].slice(11,13);
-h+="<div class='hour'><div>"+(i==now?"الآن":d.hourly.time[i].slice(11,16))+"</div><div class='icon'>"+icon(0,d.hourly.rain[i],d.hourly.cloud_cover[i],hr)+"</div><div>"+Math.round(d.hourly.temperature_2m[i])+"°</div><span class='chance'>💧 "+(d.hourly.precipitation_probability[i]||0)+"%</span></div>";
+h+="<div class='hour'><div>"+(i==now?"الآن":d.hourly.time[i].slice(11,16))+"</div><div class='icon'>"+icon(d.hourly.rain[i],d.hourly.cloud_cover[i],hr)+"</div><div>"+Math.round(d.hourly.temperature_2m[i])+"°</div><span class='chance'>💧 "+(d.hourly.precipitation_probability[i]||0)+"%</span></div>";
 }
 hours.innerHTML=h;
 let names=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],x="";
 for(let i=0;i<7;i++){
 let dt=new Date(d.daily.time[i]+"T12:00");
-x+="<div class='day'><b>"+names[dt.getDay()]+"</b><div>"+dt.getDate()+"/"+(dt.getMonth()+1)+"</div><div class='icon'>"+icon(0,d.daily.rain_sum[i],d.daily.cloud_cover_mean[i]||50,12)+"</div><div>"+Math.round(d.daily.temperature_2m_max[i])+"° / "+Math.round(d.daily.temperature_2m_min[i])+"°</div><span class='chance'>💧 "+(d.daily.precipitation_probability_max[i]||0)+"%</span></div>";
+x+="<div class='day'><b>"+names[dt.getDay()]+"</b><div>"+dt.getDate()+"/"+(dt.getMonth()+1)+"</div><div class='icon'>"+icon(d.daily.rain_sum[i],d.daily.cloud_cover_mean[i]||50,12)+"</div><div>"+Math.round(d.daily.temperature_2m_max[i])+"° / "+Math.round(d.daily.temperature_2m_min[i])+"°</div><span class='chance'>💧 "+(d.daily.precipitation_probability_max[i]||0)+"%</span></div>";
 }
 days.innerHTML=x;
 });
