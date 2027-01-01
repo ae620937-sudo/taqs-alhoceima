@@ -1,2 +1,18 @@
-<h1>Taqs Al Hoceima</h1>
+<!DOCTYPE html>
+<html lang="ar"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taqs Al Hoceima</title>
+<style>body{font-family:sans-serif;background:#0b2a4a;color:white;text-align:center;padding:30px}.card{background:#ffffff22;border-radius:20px;padding:25px;max-width:400px;margin:auto}h1{font-size:32px}#temp{font-size:70px;font-weight:bold}</style>
+</head><body><div class="card">
+<h1>🌤️ Taqs Al Hoceima</h1>
 <p>Marhba bik f site dyali</p>
+<div id="temp">...</div><p id="desc">Kanjib ta9s...</p>
+<p id="wind"></p><p id="hum"></p>
+</div><script>
+fetch("https://api.open-meteo.com/v1/forecast?latitude=35.25&longitude=-3.94&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m")
+.then(r=>r.json()).then(d=>{let c=d.current;
+temp.textContent=Math.round(c.temperature_2m)+"°C";
+desc.textContent="Code ta9s: "+c.weather_code;
+wind.textContent="💨 Rih: "+c.wind_speed_10m+" km/h";
+hum.textContent="💧 Rtoba: "+c.relative_humidity_2m+"%";});
+</script></body></html>
