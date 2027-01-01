@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -14,7 +15,7 @@ body{background:#0b1220;color:white;font-family:Arial;margin:0;padding:12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .box{background:#0b1220;border-radius:12px;padding:15px;text-align:center}
 .big{font-size:28px;font-weight:bold}
-.hours{display:flex;gap:10px;overflow-x:auto;padding-bottom:5px;flex:1}
+.hours{display:flex;gap:10px;overflow-x:auto;flex:1}
 .hour{min-width:65px;background:#0b1220;border-radius:12px;padding:10px;text-align:center}
 .hour .time{font-weight:bold;margin-bottom:8px}
 .hour .icon{font-size:24px}
@@ -24,22 +25,41 @@ h2{margin-top:0}
 </style>
 </head>
 <body>
-
 <div class="header">
 <div class="title"><h1>طقس الحسيمة</h1><p>TAQS AL HOCEIMA</p></div>
 <div class="hours" id="hours">كنتسنى...</div>
 </div>
 
-<div class="card">
-<h2>Al Hoceima - دابا</h2>
+<div class="card"><h2>Al Hoceima - دابا</h2>
 <div class="grid">
 <div class="box">🌡️ الحرارة<div class="big" id="temp">--°</div></div>
 <div class="box">💧 الرطوبة<div class="big" id="hum">--%</div></div>
 <div class="box">💨 الريح<div class="big" id="wind">--</div>km/h</div>
 <div class="box">🌧️ المطر<div class="big" id="rain">--</div>mm</div>
-</div>
-</div>
+</div></div>
 
-<div class="card">
-<h2>Radar</h2>
-<iframe src="https://embed.windy.com/embed2.html?lat=35.25
+<div class="card"><h2>Radar</h2>
+<iframe src="https://embed.windy.com/embed2.html?lat=35.25&lon=-3.93&detailLat=35.25&detailLon=-3.93&zoom=9&overlay=rain"></iframe></div>
+
+<div class="card"><h2>الأيام الجاية</h2><div id="days">كنتسنى...</div></div>
+
+<script>
+fetch("https://api.open-meteo.com/v1/forecast?latitude=35.25&longitude=-3.93&current=temperature_2m,relative_humidity_2m,wind_speed_10m,rain&hourly=temperature_2m,cloud_cover,rain&daily=temperature_2m_max,temperature_2m_min,rain_sum&timezone=Africa%2FCasablanca")
+.then(r=>r.json()).then(d=>{
+document.getElementById("temp").textContent=Math.round(d.current.temperature_2m)+"°";
+document.getElementById("hum").textContent=d.current.relative_humidity_2m+"%";
+document.getElementById("wind").textContent=Math.round(d.current.wind_speed_10m);
+document.getElementById("rain").textContent=d.current.rain;
+let now=new Date().getHours(),h="";
+for(let i=now;i<now+24;i++){
+let icon=d.hourly.rain[i]>0?"🌧️":d.hourly.cloud_cover[i]>50?"☁️":"☀️";
+h+="<div class='hour'><div class='time'>"+d.hourly.time[i].slice(11,16)+"</div><div class='icon'>"+icon+"</div><div>"+Math.round(d.hourly.temperature_2m[i])+"°</div></div>";
+}
+document.getElementById("hours").innerHTML=h;
+let x="";
+for(let i=0;i<7;i++){x+="<div class='day'><span>"+d.daily.time[i]+"</span><span>"+Math.round(d.daily.temperature_2m_min[i])+"° / "+Math.round(d.daily.temperature_2m_max[i])+"°</span><span>🌧️ "+d.daily.rain_sum[i]+"mm</span></div>";}
+document.getElementById("days").innerHTML=x;
+}).catch(e=>{document.getElementById("hours").textContent="مشكل فالانترنت، عاود حل الصفحة";});
+</script>
+</body>
+</html>
