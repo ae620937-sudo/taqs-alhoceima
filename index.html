@@ -3,19 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>طقس الحسيمة</title>
+<title>طقس المغرب</title>
 <style>
 *{box-sizing:border-box}
 html{zoom:2}
-body{margin:0;font-family:Arial;color:white;background:#041e3d}
-header{padding:12px;background:#062544;display:flex;justify-content:space-between;align-items:center;font-size:13px}
-header b{font-size:20px}
+body{margin:0;font-family:Arial;color:white;background:linear-gradient(rgba(0,15,40,.55),rgba(0,15,40,.75)),url('9d371549aa8abe9fca75dd17f75a7062.jpg') center/cover fixed;min-height:100vh}
+header{padding:12px;background:rgba(6,37,68,.85);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+header b{font-size:20px;white-space:nowrap}
 header span{color:#35b6ff;font-size:10px;display:block}
+.search{display:flex;gap:5px}
+input{font-size:15px;padding:8px;border-radius:8px;border:0;width:150px}
+button{font-size:15px;padding:8px 12px;border-radius:8px;border:0;background:#1597d6;color:white;font-weight:bold}
 .layout{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px}
-.main{border-radius:12px;padding:14px;background:linear-gradient(rgba(0,20,50,.40),rgba(0,20,50,.80)),url('9d371549aa8abe9fca75dd17f75a7062.jpg') center/cover}
-.radar{background:#0b2d57;border-radius:12px;padding:10px}
+.main{border-radius:12px;padding:14px;background:rgba(0,30,70,.45)}
+.radar{background:rgba(11,45,87,.85);border-radius:12px;padding:10px}
 .radar iframe{width:100%;height:260px;border:0;border-radius:8px}
-.forecast{margin:0 8px 8px;border-radius:12px;padding:14px;background:#0b2d57}
+.forecast{margin:0 8px 8px;border-radius:12px;padding:14px;background:rgba(11,45,87,.85)}
 h1{margin:0;font-size:30px}
 .sub{font-size:14px;margin:4px 0}
 .temp{font-size:72px;font-weight:bold;line-height:1;margin:10px 0 6px}
@@ -32,13 +35,17 @@ h2{margin:6px 0 8px;font-size:17px}
 </head>
 <body>
 <header>
-<div><b>🌦️ طقس الحسيمة</b><span>TAQS AL HOCEIMA</span></div>
-<div>📍 الحسيمة، الريف</div>
+<div><b>🌦️ طقس المغرب</b><span>TAQS AL MAGHRIB</span></div>
+<div class="search">
+<input id="search" list="citiesList" placeholder="🔍 كتب المدينة ديالك">
+<datalist id="citiesList"></datalist>
+<button onclick="searchCity()">بحث</button>
+</div>
 </header>
 <div class="layout">
 <div class="main">
-<h1>📍 الحسيمة</h1>
-<div class="sub">Al Hoceima, Morocco</div>
+<h1 id="cityName">📍 الحسيمة</h1>
+<div class="sub" id="cityEn">Al Hoceima, Morocco</div>
 <div class="sub" id="desc">⛅ غائم جزئياً</div>
 <div class="temp" id="temp">--°</div>
 <div class="nowrap">المحسوسة: <span id="feel">--°</span></div>
@@ -46,7 +53,7 @@ h2{margin:6px 0 8px;font-size:17px}
 </div>
 <div class="radar">
 <h2>◎ رادار الأمطار - مباشر 🔴</h2>
-<iframe src="https://embed.windy.com/embed2.html?lat=35.25&lon=-3.93&detailLat=35.25&detailLon=-3.93&zoom=9&overlay=rain"></iframe>
+<iframe id="radar"></iframe>
 </div>
 </div>
 <div class="forecast">
@@ -56,13 +63,44 @@ h2{margin:6px 0 8px;font-size:17px}
 <div class="days" id="days">كنتسنى...</div>
 </div>
 <script>
+let cities=[
+["الحسيمة","Al Hoceima",35.25,-3.93],["طنجة","Tangier",35.78,-5.81],["تطوان","Tetouan",35.57,-5.37],
+["الدار البيضاء","Casablanca",33.57,-7.59],["الرباط","Rabat",34.02,-6.84],["مراكش","Marrakech",31.63,-7.99],
+["أكادير","Agadir",30.43,-9.60],["فاس","Fes",34.03,-5.00],["مكناس","Meknes",33.89,-5.55],
+["وجدة","Oujda",34.68,-1.91],["القنيطرة","Kenitra",34.26,-6.58],["المحمدية","Mohammedia",33.69,-7.38],
+["الجديدة","El Jadida",33.25,-8.51],["آسفي","Safi",32.30,-9.24],["الصويرة","Essaouira",31.51,-9.77],
+["العيون","Laayoune",27.13,-13.20],["الداخلة","Dakhla",23.68,-15.96],["ورزازات","Ouarzazate",30.93,-6.94],
+["الرشيدية","Errachidia",31.93,-4.42],["بني ملال","Beni Mellal",32.34,-6.35],["خريبكة","Khouribga",32.88,-6.91],
+["سطات","Settat",33.00,-7.62],["الناظور","Nador",35.17,-2.93],["بركان","Berkane",34.92,-2.32],
+["تازة","Taza",34.21,-4.01],["العرائش","Larache",35.19,-6.15],["شفشاون","Chefchaouen",35.17,-5.27],
+["إفران","Ifrane",33.53,-5.11],["ميدلت","Midelt",32.69,-4.73],["تزنيت","Tiznit",29.70,-9.73],
+["كلميم","Guelmim",28.99,-10.06],["طانطان","Tan-Tan",28.44,-11.10],["بوجدور","Boujdour",26.13,-14.48],
+["السمارة","Smara",26.74,-11.67],["إمزورن","Imzouren",35.17,-3.85],["بني بوعياش","Bni Bouayach",35.10,-3.83],
+["تارجيست","Targuist",34.95,-4.34],["أصيلة","Asilah",35.47,-6.03],["وزان","Ouezzane",34.80,-5.58],
+["الحاجب","El Hajeb",33.69,-5.37],["صفرو","Sefrou",33.83,-4.83],["جرسيف","Guercif",34.23,-3.35],
+["تاوريرت","Taourirt",34.41,-2.89],["جرادة","Jerada",34.31,-2.16],["فكيك","Figuig",32.12,-1.23],
+["زاكورة","Zagora",30.33,-5.84],["تنغير","Tinghir",31.51,-5.53],["تارودانت","Taroudant",30.47,-8.88],
+["الخميسات","Khemisset",33.82,-6.07],["سيدي قاسم","Sidi Kacem",34.22,-5.71],["سوق الأربعاء","Souk El Arbaa",34.70,-5.99]
+];
+cities.forEach(c=>citiesList.innerHTML+="<option value='"+c[0]+"'>");
 function icon(rain,cloud,hour){
 if(rain>0)return"🌧️";
-if(cloud>70)return hour>=19||hour<6?"☁️🌙":"☁️";
+if(cloud>70)return"☁️";
 if(cloud>30)return hour>=19||hour<6?"🌙":"⛅";
 return hour>=19||hour<6?"🌙":"☀️";
 }
-fetch("https://api.open-meteo.com/v1/forecast?latitude=35.25&longitude=-3.93&current=temperature_2m,apparent_temperature,rain,cloud_cover&hourly=temperature_2m,cloud_cover,rain,precipitation_probability&daily=temperature_2m_max,temperature_2m_min,rain_sum,precipitation_probability_max,cloud_cover_mean&timezone=Africa%2FCasablanca")
+function searchCity(){
+let q=search.value.trim();
+let c=cities.find(x=>x[0]==q)||cities.find(x=>x[0].includes(q));
+if(!c){alert("ما لقيناش هاد المدينة، جرب تكتبها بالعربية");return;}
+loadCity(c);
+}
+search.addEventListener("change",searchCity);
+function loadCity(c){
+cityName.textContent="📍 "+c[0];
+cityEn.textContent=c[1]+", Morocco";
+radar.src="https://embed.windy.com/embed2.html?lat="+c[2]+"&lon="+c[3]+"&detailLat="+c[2]+"&detailLon="+c[3]+"&zoom=9&overlay=rain";
+fetch("https://api.open-meteo.com/v1/forecast?latitude="+c[2]+"&longitude="+c[3]+"&current=temperature_2m,apparent_temperature,rain,cloud_cover&hourly=temperature_2m,cloud_cover,rain,precipitation_probability&daily=temperature_2m_max,temperature_2m_min,rain_sum,precipitation_probability_max,cloud_cover_mean&timezone=Africa%2FCasablanca")
 .then(r=>r.json()).then(d=>{
 let now=new Date().getHours();
 temp.textContent=Math.round(d.current.temperature_2m)+"°";
@@ -83,6 +121,8 @@ x+="<div class='day'><b>"+names[dt.getDay()]+"</b><div>"+dt.getDate()+"/"+(dt.ge
 }
 days.innerHTML=x;
 });
+}
+loadCity(cities[0]);
 </script>
 </body>
 </html>
