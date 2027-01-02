@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -7,30 +6,33 @@
 <title>⛈️ طقس المغرب | METEO MAROC</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;color:#fff;background:linear-gradient(rgba(4,26,54,.72),rgba(4,26,54,.9)),url('https://images.pexels.com/photos/1162251/pexels-photo-1162251.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover fixed}
-header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;background:rgba(6,36,77,.92)}
+body{margin:0;font-family:Arial;color:#fff;text-shadow:0 2px 7px #000;background:linear-gradient(rgba(0,20,50,.25),rgba(0,20,50,.45)),url('https://commons.wikimedia.org/wiki/Special:FilePath/Lightning%20NOAA.jpg?width=1600') center/cover fixed #06244d}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;background:rgba(6,36,77,.55)}
 .logo{font-size:24px;font-weight:bold;white-space:nowrap}.logo small{display:block;font-size:10px;letter-spacing:2px;color:#35b6ff}
 .meteo{color:#ffd43b;font-weight:bold;text-align:center;font-size:17px;line-height:1.1;direction:ltr}
 .search{display:flex;gap:6px}.search input{padding:11px;border:0;border-radius:10px;width:165px}
 .search button{padding:11px 16px;border:0;border-radius:10px;background:#00a8e8;color:#fff;font-weight:bold}
 main{max-width:1200px;margin:auto;padding:10px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{background:rgba(6,42,86,.88);border-radius:16px;padding:14px;margin-bottom:10px;overflow:hidden}
-.now{text-align:center}
-iframe{width:100%;height:330px;border:0;border-radius:12px}
-.city{font-size:48px;font-weight:bold;line-height:1.2}.en{font-size:18px;margin:6px}
-.temp{font-size:82px;font-weight:bold;line-height:1.1}
-.live i{display:inline-block;width:14px;height:14px;background:red;border-radius:50%}
-.hours{display:flex;overflow-x:auto;gap:14px;padding:10px 2px;text-align:center}
+.card{background:rgba(6,42,86,.48);border-radius:16px;padding:14px;margin-bottom:10px;overflow:hidden}
+.top{height:320px}.now{text-align:center;background:rgba(6,42,86,.28)}
+iframe{width:100%;height:240px;border:0;border-radius:12px}
+.city{font-size:34px;font-weight:bold;white-space:nowrap}.en{font-size:16px;margin:5px}
+.temp{font-size:62px;font-weight:bold;line-height:1.15}
+.live i{display:inline-block;width:13px;height:13px;background:red;border-radius:50%}
+h3{margin:4px 0 12px;white-space:nowrap}
+.hours{display:flex;overflow-x:auto;gap:14px;padding:8px 2px;text-align:center}
 .hours div{min-width:58px}.rain{background:#079fe0;border-radius:14px;padding:3px 7px;font-size:13px}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center}
-.days div{background:rgba(7,48,95,.92);border-radius:12px;padding:10px 2px}
-.news div{background:rgba(7,48,95,.92);padding:14px;border-radius:12px;margin-bottom:8px}
+.days div{background:rgba(7,48,95,.52);border-radius:12px;padding:10px 2px}
+.news div{background:rgba(7,48,95,.52);padding:14px;border-radius:12px;margin-bottom:8px}
 .news a{color:#fff;text-decoration:none;font-weight:bold;font-size:17px;line-height:1.6}
 .news small{color:#9fd8ff}
 @media(max-width:700px){
-.logo{font-size:19px}.meteo{font-size:12px}.search input{width:118px;padding:9px}.search button{padding:9px}
-iframe{height:300px}.city{font-size:38px}.temp{font-size:64px}.en{font-size:15px}
+.logo{font-size:18px}.meteo{font-size:12px}.search input{width:112px;padding:9px}.search button{padding:9px}
+.top{height:295px;padding:10px}iframe{height:222px}
+.city{font-size:25px}.temp{font-size:52px}.en{font-size:14px}
+.now div{font-size:14px}.card h3{font-size:15px}
 .days{font-size:12px;gap:4px}
 }
 </style>
@@ -43,14 +45,14 @@ iframe{height:300px}.city{font-size:38px}.temp{font-size:64px}.en{font-size:15px
 </header>
 <main>
 <div class="grid">
-<div class="card now">
+<div class="card top now">
 <div class="city">📍 <span id="city">الدار البيضاء</span></div>
 <div class="en" id="en">Casablanca, Morocco</div>
 <div id="desc">⛈️</div><div class="temp" id="temp">--°</div>
 <div>المحسوسة: <span id="feels">--</span>°</div>
 <div>العظمى: <span id="max">--</span>° / الصغرى: <span id="min">--</span>°</div>
 </div>
-<div class="card"><h3>◉ رادار الأمطار - مباشر <span class="live"><i></i></span></h3>
+<div class="card top"><h3>◉ رادار الأمطار - مباشر <span class="live"><i></i></span></h3>
 <iframe id="radar"></iframe></div>
 </div>
 <div class="card"><h3>توقيت الساعات القادمة</h3><div class="hours" id="hours"></div></div>
