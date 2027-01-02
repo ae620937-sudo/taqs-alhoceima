@@ -121,6 +121,13 @@ x+="<div class='day'><b>"+names[dt.getDay()]+"</b><div>"+dt.getDate()+"/"+(dt.ge
 }
 days.innerHTML=x;
 });
+}function shareSite(){
+if(navigator.share){
+navigator.share({title:"طقس المغرب",text:"شوف طقس مدينتك ورادار الأمطار مباشرة 🌦️",url:location.href});
+}else{
+navigator.clipboard.writeText(location.href);
+alert("تنسخ الرابط، صيفطو لصحابك");
+}
 }
 loadCity(cities[0]);
 </script>
