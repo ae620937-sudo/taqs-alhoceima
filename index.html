@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -5,29 +6,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>⛈️ طقس المغرب | METEO MAROC</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#041a36;color:#fff}
-header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;background:#06244d}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;color:#fff;background:linear-gradient(rgba(4,26,54,.72),rgba(4,26,54,.9)),url('https://images.pexels.com/photos/1162251/pexels-photo-1162251.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover fixed}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;background:rgba(6,36,77,.92)}
 .logo{font-size:24px;font-weight:bold;white-space:nowrap}.logo small{display:block;font-size:10px;letter-spacing:2px;color:#35b6ff}
 .meteo{color:#ffd43b;font-weight:bold;text-align:center;font-size:17px;line-height:1.1;direction:ltr}
 .search{display:flex;gap:6px}.search input{padding:11px;border:0;border-radius:10px;width:165px}
 .search button{padding:11px 16px;border:0;border-radius:10px;background:#00a8e8;color:#fff;font-weight:bold}
 main{max-width:1200px;margin:auto;padding:10px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{background:#062a56;border-radius:16px;padding:14px;margin-bottom:10px;overflow:hidden}
-.now{background:linear-gradient(rgba(4,26,54,.55),rgba(4,26,54,.82)),url('https://images.pexels.com/photos/1162251/pexels-photo-1162251.jpeg?auto=compress&cs=tinysrgb&w=1200') center/cover;text-align:center}
+.card{background:rgba(6,42,86,.88);border-radius:16px;padding:14px;margin-bottom:10px;overflow:hidden}
+.now{text-align:center}
 iframe{width:100%;height:330px;border:0;border-radius:12px}
-.city{font-size:34px;font-weight:bold}.en{font-size:17px;margin:6px}.temp{font-size:82px;font-weight:bold;line-height:1.1}
-.live{color:#fff;font-weight:bold}.live i{display:inline-block;width:14px;height:14px;background:red;border-radius:50%}
+.city{font-size:48px;font-weight:bold;line-height:1.2}.en{font-size:18px;margin:6px}
+.temp{font-size:82px;font-weight:bold;line-height:1.1}
+.live i{display:inline-block;width:14px;height:14px;background:red;border-radius:50%}
 .hours{display:flex;overflow-x:auto;gap:14px;padding:10px 2px;text-align:center}
 .hours div{min-width:58px}.rain{background:#079fe0;border-radius:14px;padding:3px 7px;font-size:13px}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center}
-.days div{background:#07305f;border-radius:12px;padding:10px 2px}
-.cities{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
-.cities div{background:#07305f;padding:12px;border-radius:12px;font-weight:bold;cursor:pointer}
+.days div{background:rgba(7,48,95,.92);border-radius:12px;padding:10px 2px}
+.news div{background:rgba(7,48,95,.92);padding:14px;border-radius:12px;margin-bottom:8px}
+.news a{color:#fff;text-decoration:none;font-weight:bold;font-size:17px;line-height:1.6}
+.news small{color:#9fd8ff}
 @media(max-width:700px){
 .logo{font-size:19px}.meteo{font-size:12px}.search input{width:118px;padding:9px}.search button{padding:9px}
-iframe{height:285px}.city{font-size:27px}.temp{font-size:64px}.en{font-size:14px}
-.days{font-size:12px;gap:4px}.cities{grid-template-columns:repeat(2,1fr)}
+iframe{height:300px}.city{font-size:38px}.temp{font-size:64px}.en{font-size:15px}
+.days{font-size:12px;gap:4px}
 }
 </style>
 </head>
@@ -46,18 +50,17 @@ iframe{height:285px}.city{font-size:27px}.temp{font-size:64px}.en{font-size:14px
 <div>المحسوسة: <span id="feels">--</span>°</div>
 <div>العظمى: <span id="max">--</span>° / الصغرى: <span id="min">--</span>°</div>
 </div>
-<div class="card"><h3 class="live">◉ رادار الأمطار - مباشر <i></i></h3>
+<div class="card"><h3>◉ رادار الأمطار - مباشر <span class="live"><i></i></span></h3>
 <iframe id="radar"></iframe></div>
 </div>
 <div class="card"><h3>توقيت الساعات القادمة</h3><div class="hours" id="hours"></div></div>
 <div class="card"><h3>الأيام القادمة</h3><div class="days" id="days"></div></div>
-<div class="card"><h3>🏙️ مدن المغرب</h3><div class="cities" id="cities"></div></div>
+<div class="card"><h3>📰 أخبار الطقس في المغرب</h3><div class="news" id="news">جاري تحميل الأخبار...</div></div>
 </main>
 <script>
-const C=[["الدار البيضاء","Casablanca",33.57,-7.59],["الحسيمة","Al Hoceima",35.25,-3.94],["الرباط","Rabat",34.02,-6.84],["مراكش","Marrakech",31.63,-8],["أكادير","Agadir",30.43,-9.6],["طنجة","Tangier",35.78,-5.81],["فاس","Fes",34.02,-5.01],["مكناس","Meknes",33.89,-5.55],["وجدة","Oujda",34.68,-1.91],["القنيطرة","Kenitra",34.26,-6.58],["تطوان","Tetouan",35.59,-5.36],["العيون","Laayoune",27.15,-13.2]];
-const icon=c=>c==0?"☀️":c<3?"🌤️":c==3?"☁️":c<70?"🌧️":c<80?"❄️":"⛈️";
+const icon=(c,p=100)=>c==0?"☀️":c<3?"🌤️":c==3?"☁️":p<40?"☁️":c<80?"🌧️":"⛈️";
 const text=c=>c==0?"مشمس ☀️":c<3?"غائم جزئياً 🌤️":c==3?"غائم ☁️":c<70?"ممطر 🌧️":"عواصف رعدية ⛈️";
-cities.innerHTML=C.map((c,i)=>`<div onclick="load(${i})">${c[0]}</div>`).join("");
+const drop=p=>p>=40?`<br><span class="rain">💧 ${p}%</span>`:"";
 async function weather(name,en,lat,lon){
 city.textContent=name;document.getElementById("en").textContent=en+", Morocco";
 radar.src=`https://embed.windy.com/embed2.html?lat=${lat}&lon=${lon}&detailLat=${lat}&detailLon=${lon}&zoom=8&level=surface&overlay=rain&product=ecmwf&message=true&type=map&location=coordinates&metricWind=km%2Fh&metricTemp=%C2%B0C`;
@@ -67,15 +70,28 @@ temp.textContent=Math.round(c.temperature_2m)+"°";desc.textContent=text(c.weath
 feels.textContent=Math.round(c.apparent_temperature);
 max.textContent=Math.round(d.daily.temperature_2m_max[0]);min.textContent=Math.round(d.daily.temperature_2m_min[0]);
 let h=new Date().getHours();
-hours.innerHTML=d.hourly.time.slice(h,h+12).map((t,i)=>`<div>${i==0?"الآن":t.slice(11,16)}<br><span style="font-size:28px">${icon(d.hourly.weather_code[h+i])}</span><br>${Math.round(d.hourly.temperature_2m[h+i])}°<br><span class="rain">💧 ${d.hourly.precipitation_probability[h+i]||0}%</span></div>`).join("");
-days.innerHTML=d.daily.time.map((t,i)=>`<div>${new Date(t).toLocaleDateString("ar-MA",{weekday:"long"})}<br>${new Date(t).getDate()}/${new Date(t).getMonth()+1}<br><span style="font-size:28px">${icon(d.daily.weather_code[i])}</span><br>${Math.round(d.daily.temperature_2m_max[i])}° /<br>${Math.round(d.daily.temperature_2m_min[i])}°<br><span class="rain">💧 ${d.daily.precipitation_probability_max[i]||0}%</span></div>`).join("");
+hours.innerHTML=d.hourly.time.slice(h,h+12).map((t,i)=>{
+let p=d.hourly.precipitation_probability[h+i]||0;
+return `<div>${i==0?"الآن":t.slice(11,16)}<br><span style="font-size:28px">${icon(d.hourly.weather_code[h+i],p)}</span><br>${Math.round(d.hourly.temperature_2m[h+i])}°${drop(p)}</div>`;
+}).join("");
+days.innerHTML=d.daily.time.map((t,i)=>{
+let p=d.daily.precipitation_probability_max[i]||0;
+return `<div>${new Date(t).toLocaleDateString("ar-MA",{weekday:"long"})}<br>${new Date(t).getDate()}/${new Date(t).getMonth()+1}<br><span style="font-size:28px">${icon(d.daily.weather_code[i],p)}</span><br>${Math.round(d.daily.temperature_2m_max[i])}° /<br>${Math.round(d.daily.temperature_2m_min[i])}°${drop(p)}</div>`;
+}).join("");
 }
-function load(i){weather(C[i][0],C[i][1],C[i][2],C[i][3]);scrollTo({top:0,behavior:"smooth"})}
 async function searchCity(){
 let r=await(await fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(q.value)+"&count=1&language=ar")).json();
 if(r.results)weather(r.results[0].name,r.results[0].name,r.results[0].latitude,r.results[0].longitude);else alert("ما لقيناش هاد المدينة");
 }
-load(0);
+async function loadNews(){
+try{
+let rss=encodeURIComponent("https://news.google.com/rss/search?q=طقس المغرب أمطار&hl=ar&gl=MA&ceid=MA:ar");
+let d=await(await fetch("https://api.rss2json.com/v1/api.json?rss_url="+rss)).json();
+news.innerHTML=d.items.slice(0,8).map(n=>`<div><a href="${n.link}" target="_blank">${n.title}</a><br><small>${new Date(n.pubDate).toLocaleDateString("ar-MA")}</small></div>`).join("");
+}catch(e){news.textContent="ما قدرناش نجيبو الأخبار دابا";}
+}
+weather("الدار البيضاء","Casablanca",33.57,-7.59);
+loadNews();
 </script>
 </body>
 </html>
