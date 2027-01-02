@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -5,28 +6,29 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>⛈️ طقس المغرب | METEO MAROC</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#07182e;color:#fff}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;background:#0b2a4d;flex-wrap:wrap}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;color:#fff;background:linear-gradient(rgba(7,24,46,.75),rgba(7,24,46,.92)),url('https://images.pexels.com/photos/1162251/pexels-photo-1162251.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover fixed}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;background:rgba(11,42,77,.92);flex-wrap:wrap}
 .logo{font-size:28px;font-weight:bold}.logo small{display:block;font-size:11px;letter-spacing:3px;color:#9fd8ff}
-.meteo{color:#ffd43b;font-weight:bold;text-align:center;font-size:22px;line-height:1.1}
+.meteo{color:#ffd43b;font-weight:bold;text-align:center;font-size:23px;line-height:1.1;direction:ltr}
 .search{display:flex;gap:6px}.search input{padding:11px;border:0;border-radius:10px;width:170px}
 .search button{padding:11px 18px;border:0;border-radius:10px;background:#f5a623;font-weight:bold;cursor:pointer}
 main{max-width:1200px;margin:auto;padding:14px}
 .grid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
-.card{background:#102f52;border-radius:18px;padding:18px;margin-bottom:14px}
+.card{background:rgba(16,47,82,.92);border-radius:18px;padding:18px;margin-bottom:14px}
 iframe{width:100%;height:340px;border:0;border-radius:14px}
 .temp{font-size:72px;font-weight:bold}.city{font-size:30px;font-weight:bold}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
-.stats div{background:#0b2a4d;padding:12px;border-radius:12px}
+.stats div{background:rgba(11,42,77,.95);padding:12px;border-radius:12px}
 .days,.hours,.cities{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center}
-.days div,.hours div,.cities div{background:#0b2a4d;padding:12px 5px;border-radius:12px}
+.days div,.hours div,.cities div{background:rgba(11,42,77,.95);padding:12px 5px;border-radius:12px}
 .cities{grid-template-columns:repeat(4,1fr)}.cities div{cursor:pointer;font-weight:bold}
 @media(max-width:700px){
 header{justify-content:center;text-align:center}.meteo{order:-1;width:100%}
 .grid{grid-template-columns:1fr}.temp{font-size:58px}
-.days{grid-template-columns:repeat(4,1fr)}.hours{grid-template-columns:repeat(4,1fr)}
+.days,.hours{grid-template-columns:repeat(4,1fr)}
 .cities{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}
-iframe{height:280px}.search input{width:210px}
+iframe{height:300px}.search input{width:210px}
 }
 </style>
 </head>
@@ -38,12 +40,14 @@ iframe{height:280px}.search input{width:210px}
 </header>
 <main>
 <div class="grid">
-<div class="card"><h2>🗺️ رادار المطر</h2>
-<iframe src="https://www.rainviewer.com/map.html?loc=31.79,-7.09,6&oFa=0&oC=1&oU=0&oCS=1&oF=0&oAP=1&c=3&o=83&lm=1&layer=radar&sm=1&sn=1"></iframe></div>
+<div class="card"><h2>🗺️ رادار Windy</h2>
+<iframe src="https://embed.windy.com/embed2.html?lat=31.79&lon=-7.09&zoom=6&level=surface&overlay=rain&product=ecmwf&message=true&type=map&location=coordinates&metricWind=km%2Fh&metricTemp=%C2%B0C"></iframe></div>
 <div class="card"><div class="city" id="city">الدار البيضاء</div><div id="desc">⛈️</div>
 <div class="temp" id="temp">--°</div><div id="feels"></div><br>
-<div class="stats"><div>💧 الرطوبة<br><b id="hum">--</b></div><div>💨 الرياح<br><b id="wind">--</b></div>
-<div>🌡️ الضغط<br><b id="pres">--</b></div><div>🌧️ المطر<br><b id="rain">--</b></div></div></div>
+<div class="stats">
+<div>💧 الرطوبة<br><b id="hum">--</b></div><div>💨 الرياح<br><b id="wind">--</b></div>
+<div>🌡️ الضغط<br><b id="pres">--</b></div><div>🌧️ المطر<br><b id="rain">--</b></div>
+</div></div>
 </div>
 <div class="card"><h2>🕐 الساعات الجاية</h2><div class="hours" id="hours"></div></div>
 <div class="card"><h2>📅 توقعات 7 أيام</h2><div class="days" id="days"></div></div>
