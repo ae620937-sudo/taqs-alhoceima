@@ -6,27 +6,28 @@
 <title>طقس الحسيمة</title>
 <style>
 *{box-sizing:border-box}
+html{zoom:2}
 body{margin:0;font-family:Arial;color:white;background:#041e3d}
-header{padding:18px 22px;background:#062544;display:flex;justify-content:space-between;align-items:center;font-size:24px}
-header b{font-size:36px}
-header span{color:#35b6ff;font-size:18px;display:block}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px}
-.main{border-radius:18px;padding:26px;background:linear-gradient(rgba(0,20,50,.40),rgba(0,20,50,.80)),url('9d371549aa8abe9fca75dd17f75a7062.jpg') center/cover}
-.radar{background:#0b2d57;border-radius:18px;padding:16px}
-.radar iframe{width:100%;height:520px;border:0;border-radius:12px}
-.forecast{margin:0 14px 14px;border-radius:18px;padding:22px;background:#0b2d57}
-h1{margin:0;font-size:56px}
-.sub{font-size:26px;margin:7px 0}
-.temp{font-size:140px;font-weight:bold;line-height:1;margin:18px 0 10px}
-.nowrap{white-space:nowrap;font-size:25px;margin:6px 0}
-h2{margin:10px 0 12px;font-size:32px}
-.hours{display:flex;background:rgba(0,40,90,.55);border-radius:16px;padding:18px 8px;direction:ltr}
-.hour{flex:1;text-align:center;font-size:25px}
-.hour .icon{font-size:44px;margin:10px 0}
-.chance{background:#1597d6;border-radius:24px;padding:5px 10px;display:inline-block;margin-top:9px;font-size:19px;white-space:nowrap}
-.days{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
-.day{flex:1;background:rgba(0,45,100,.90);border-radius:16px;padding:18px;text-align:center;font-size:24px}
-.day .icon{font-size:44px;margin:12px 0}
+header{padding:12px;background:#062544;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+header b{font-size:20px}
+header span{color:#35b6ff;font-size:10px;display:block}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px}
+.main{border-radius:12px;padding:14px;background:linear-gradient(rgba(0,20,50,.40),rgba(0,20,50,.80)),url('9d371549aa8abe9fca75dd17f75a7062.jpg') center/cover}
+.radar{background:#0b2d57;border-radius:12px;padding:10px}
+.radar iframe{width:100%;height:260px;border:0;border-radius:8px}
+.forecast{margin:0 8px 8px;border-radius:12px;padding:14px;background:#0b2d57}
+h1{margin:0;font-size:30px}
+.sub{font-size:14px;margin:4px 0}
+.temp{font-size:72px;font-weight:bold;line-height:1;margin:10px 0 6px}
+.nowrap{white-space:nowrap;font-size:13px;margin:3px 0}
+h2{margin:6px 0 8px;font-size:17px}
+.hours{display:flex;background:rgba(0,40,90,.55);border-radius:10px;padding:10px 4px;direction:ltr}
+.hour{flex:1;text-align:center;font-size:13px}
+.hour .icon{font-size:23px;margin:6px 0}
+.chance{background:#1597d6;border-radius:16px;padding:3px 6px;display:inline-block;margin-top:5px;font-size:11px;white-space:nowrap}
+.days{display:flex;gap:7px}
+.day{flex:1;background:rgba(0,45,100,.90);border-radius:10px;padding:10px 4px;text-align:center;font-size:13px}
+.day .icon{font-size:24px;margin:7px 0}
 </style>
 </head>
 <body>
@@ -34,7 +35,6 @@ h2{margin:10px 0 12px;font-size:32px}
 <div><b>🌦️ طقس الحسيمة</b><span>TAQS AL HOCEIMA</span></div>
 <div>📍 الحسيمة، الريف</div>
 </header>
-
 <div class="layout">
 <div class="main">
 <h1>📍 الحسيمة</h1>
@@ -44,7 +44,45 @@ h2{margin:10px 0 12px;font-size:32px}
 <div class="nowrap">المحسوسة: <span id="feel">--°</span></div>
 <div class="nowrap">العظمى: <span id="max">--°</span> / الصغرى: <span id="min">--°</span></div>
 </div>
-
 <div class="radar">
 <h2>◎ رادار الأمطار - مباشر 🔴</h2>
-<iframe src="https://embed.windy.com/embed2.html?lat=35.25&lon=-3.93&detailLat=35.25&detailLon=-3.93
+<iframe src="https://embed.windy.com/embed2.html?lat=35.25&lon=-3.93&detailLat=35.25&detailLon=-3.93&zoom=9&overlay=rain"></iframe>
+</div>
+</div>
+<div class="forecast">
+<h2>توقيت الساعات القادمة</h2>
+<div class="hours" id="hours">كنتسنى...</div>
+<h2 style="margin-top:16px">الأيام القادمة</h2>
+<div class="days" id="days">كنتسنى...</div>
+</div>
+<script>
+function icon(rain,cloud,hour){
+if(rain>0)return"🌧️";
+if(cloud>70)return hour>=19||hour<6?"☁️🌙":"☁️";
+if(cloud>30)return hour>=19||hour<6?"🌙":"⛅";
+return hour>=19||hour<6?"🌙":"☀️";
+}
+fetch("https://api.open-meteo.com/v1/forecast?latitude=35.25&longitude=-3.93&current=temperature_2m,apparent_temperature,rain,cloud_cover&hourly=temperature_2m,cloud_cover,rain,precipitation_probability&daily=temperature_2m_max,temperature_2m_min,rain_sum,precipitation_probability_max,cloud_cover_mean&timezone=Africa%2FCasablanca")
+.then(r=>r.json()).then(d=>{
+let now=new Date().getHours();
+temp.textContent=Math.round(d.current.temperature_2m)+"°";
+feel.textContent=Math.round(d.current.apparent_temperature)+"°";
+max.textContent=Math.round(d.daily.temperature_2m_max[0])+"°";
+min.textContent=Math.round(d.daily.temperature_2m_min[0])+"°";
+desc.textContent=icon(d.current.rain,d.current.cloud_cover,now)+(d.current.rain>0?" ممطر":d.current.cloud_cover>70?" غائم":" غائم جزئياً");
+let h="";
+for(let i=now;i<now+12;i++){
+let hr=+d.hourly.time[i].slice(11,13);
+h+="<div class='hour'><div>"+(i==now?"الآن":d.hourly.time[i].slice(11,16))+"</div><div class='icon'>"+icon(d.hourly.rain[i],d.hourly.cloud_cover[i],hr)+"</div><div>"+Math.round(d.hourly.temperature_2m[i])+"°</div><span class='chance'>💧 "+(d.hourly.precipitation_probability[i]||0)+"%</span></div>";
+}
+hours.innerHTML=h;
+let names=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],x="";
+for(let i=0;i<7;i++){
+let dt=new Date(d.daily.time[i]+"T12:00");
+x+="<div class='day'><b>"+names[dt.getDay()]+"</b><div>"+dt.getDate()+"/"+(dt.getMonth()+1)+"</div><div class='icon'>"+icon(d.daily.rain_sum[i],d.daily.cloud_cover_mean[i]||50,12)+"</div><div>"+Math.round(d.daily.temperature_2m_max[i])+"° / "+Math.round(d.daily.temperature_2m_min[i])+"°</div><span class='chance'>💧 "+(d.daily.precipitation_probability_max[i]||0)+"%</span></div>";
+}
+days.innerHTML=x;
+});
+</script>
+</body>
+</html>
