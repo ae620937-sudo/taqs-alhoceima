@@ -21,17 +21,13 @@ h1{margin:0;font-size:44px}
 h2{margin:22px 0 8px;font-size:19px}
 .radar h2{margin:0 0 10px}
 .hours{display:flex;overflow-x:auto;background:rgba(0,40,90,.55);border-radius:14px;padding:12px 5px;direction:ltr}
-.hour{min-width:66px;text-align:center}
-.hour .icon{font-size:27px;margin:8px 0}
-.chance{background:#1597d6;border-radius:20px;padding:3px 8px;display:inline-block;margin-top:7px;font-size:13px}
-.days{display:flex;gap:9px;overflow-x:auto;padding-bottom:4px}
-.day{min-width:100px;background:rgba(0,45,100,.90);border-radius:14px;padding:12px;text-align:center}
-.day .icon{font-size:27px;margin:8px 0}
-@media(max-width:800px){
-.layout{grid-template-columns:1fr}
-.radar iframe{min-height:450px}
-.temp{font-size:90px}
-}
+.hour{flex:0 0 50px;text-align:center;font-size:14px}
+.hour .icon{font-size:22px;margin:5px 0}
+.chance{background:#1597d6;border-radius:20px;padding:3px 7px;display:inline-block;margin-top:6px;font-size:12px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.day{flex:0 0 105px;background:rgba(0,45,100,.90);border-radius:14px;padding:12px;text-align:center}
+.day .icon{font-size:25px;margin:7px 0}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.radar iframe{min-height:450px}.temp{font-size:90px}}
 </style>
 </head>
 <body>
@@ -39,7 +35,6 @@ h2{margin:22px 0 8px;font-size:19px}
 <div><b>🌦️ طقس الحسيمة</b><span>TAQS AL HOCEIMA</span></div>
 <div>📍 الحسيمة، الريف</div>
 </header>
-
 <div class="layout">
 <div class="main">
 <h1>📍 الحسيمة</h1>
@@ -48,20 +43,16 @@ h2{margin:22px 0 8px;font-size:19px}
 <div class="temp" id="temp">--°</div>
 <div class="nowrap">المحسوسة: <span id="feel">--°</span></div>
 <div class="nowrap">العظمى: <span id="max">--°</span> / الصغرى: <span id="min">--°</span></div>
-
 <h2>توقيت الساعات القادمة</h2>
 <div class="hours" id="hours">كنتسنى...</div>
-
 <h2>الأيام القادمة</h2>
 <div class="days" id="days">كنتسنى...</div>
 </div>
-
 <div class="radar">
 <h2>◎ رادار الأمطار - مباشر 🔴</h2>
 <iframe src="https://embed.windy.com/embed2.html?lat=35.25&lon=-3.93&detailLat=35.25&detailLon=-3.93&zoom=9&overlay=rain"></iframe>
 </div>
 </div>
-
 <script>
 function icon(rain,cloud,hour){
 if(rain>0)return"🌧️";
@@ -77,14 +68,12 @@ feel.textContent=Math.round(d.current.apparent_temperature)+"°";
 max.textContent=Math.round(d.daily.temperature_2m_max[0])+"°";
 min.textContent=Math.round(d.daily.temperature_2m_min[0])+"°";
 desc.textContent=icon(d.current.rain,d.current.cloud_cover,now)+(d.current.rain>0?" ممطر":d.current.cloud_cover>70?" غائم":" غائم جزئياً");
-
 let h="";
 for(let i=now;i<now+24;i++){
 let hr=+d.hourly.time[i].slice(11,13);
 h+="<div class='hour'><div>"+(i==now?"الآن":d.hourly.time[i].slice(11,16))+"</div><div class='icon'>"+icon(d.hourly.rain[i],d.hourly.cloud_cover[i],hr)+"</div><div>"+Math.round(d.hourly.temperature_2m[i])+"°</div><span class='chance'>💧 "+(d.hourly.precipitation_probability[i]||0)+"%</span></div>";
 }
 hours.innerHTML=h;
-
 let names=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],x="";
 for(let i=0;i<7;i++){
 let dt=new Date(d.daily.time[i]+"T12:00");
